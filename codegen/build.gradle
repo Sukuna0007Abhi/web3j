@@ -20,7 +20,7 @@ file("src/test/resources/solidity").listFiles().each { File file ->
     if (contractFile != null) {
         def contractName = contractFile.name.substring(0, contractFile.name.length() - 4)
         def generateTask = tasks.register("generate${contractName}Wrapper", JavaExec) {
-            classpath = sourceSets.test.runtimeClasspath
+            classpath = sourceSets.main.runtimeClasspath
             mainClass.set('org.web3j.codegen.SolidityFunctionWrapperGenerator')
             args = [
                 'generate',
@@ -35,5 +35,6 @@ file("src/test/resources/solidity").listFiles().each { File file ->
             ]
         }
         test.dependsOn generateTask
+        testClasses.dependsOn generateTask
     }
 }
